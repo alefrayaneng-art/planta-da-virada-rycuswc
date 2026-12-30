@@ -362,7 +362,7 @@ try{const p=JSON.parse(localStorage.getItem(PK));if(Array.isArray(p))props=p.fil
 const gravaP=()=>{try{localStorage.setItem(PK,JSON.stringify(props));return true}catch(e){return false}};
 const limpo=()=>{base=JSON.stringify(items);marcaS()},sujo=()=>PUBL&&base!==null&&JSON.stringify(items)!==base;
 const marcaS=()=>{const s=sujo();$('sv').hidden=!s||mode==='m';if(s&&!armado){armado=true;try{history.pushState({virada:1},'')}catch(e){armado=false}}};
-const API='',GR=PUBL&&!!API,QK='planta-virada-quem';let grupo=null,falha=false,pedindo=0;
+const API='https://script.google.com/macros/s/AKfycbyaba4b9uVWDxMEG0t2agTsnANFNiIwooJ-qO-NAIeLnl_T6wdWnAhXlrh8ioH5uRIR/exec',GR=PUBL&&!!API,QK='planta-virada-quem';let grupo=null,falha=false,pedindo=0;
 const aleat=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const recebe=j=>{if(!j||!j.ok||!Array.isArray(j.propostas))throw Error(j&&j.erro||'A lista não respondeu.');grupo=j.propostas.filter(p=>p&&/^p[a-z0-9]{6,24}$/.test(p.id)&&p.n&&p.v);falha=false;for(const p of props)p.g=grupo.some(q=>q.id===p.id);gravaP()};
 const rede=async corpo=>{const c=new AbortController,z=setTimeout(()=>c.abort(),15000);try{const f=await fetch(API,corpo?{method:'POST',body:JSON.stringify(corpo),signal:c.signal}:{signal:c.signal});return await f.json()}catch(e){throw Error('Sem resposta da internet.')}finally{clearTimeout(z)}};
