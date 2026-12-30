@@ -56,8 +56,12 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 18px}
 .chk label{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;flex:none}
-#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw;pointer-events:none}
 #bt{display:none}
+#pps{display:grid;gap:8px}#pl{list-style:none;margin:0;padding:0;display:grid;gap:8px}#pl li{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:space-between}#pl li.at{border-color:var(--acc)}#pl .ab{display:grid;gap:2px;text-align:left;border-color:transparent;padding:4px 6px;line-height:1.3;overflow-wrap:anywhere}#pl small{color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#pl .row{margin:0}#pl .row button{font-size:14px}
+#sv{position:absolute;right:12px;top:64px;z-index:1;font-weight:600;background:var(--acc);color:#24131f;border-color:var(--acc);box-shadow:0 2px 10px #0005}
+#pd{width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:18px;padding:18px;background:var(--bg);color:var(--ink);box-shadow:0 12px 50px #000a}#pd::backdrop{background:#0009}#pd h2{font-size:21px;margin-bottom:6px}#pd form{display:grid;gap:10px}#pd label{display:grid;gap:4px;font-size:15px}#pd input,#pd textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:16px}#pd textarea{min-height:84px;resize:vertical}#pd .row{margin:0}#pd .row button{flex:1 1 auto}
+@media(max-width:800px){#sv{top:84px}#pl{display:flex;overflow-x:auto;margin-inline:-12px;padding-inline:12px}#pl li{flex:0 0 250px}}
 #ql{position:absolute;right:12px;bottom:66px;display:grid;justify-items:end;gap:6px;z-index:2}#qb{font-weight:600;box-shadow:0 2px 10px #0005}#qm{display:grid;gap:4px;padding:6px;border-radius:14px;background:var(--bg);box-shadow:0 6px 26px #0007;width:min(270px,calc(100vw - 24px))}#qm button{display:grid;text-align:left;padding:6px 12px;line-height:1.25;border-color:transparent}#qm small{color:var(--mut);font-size:13px}#qm [aria-pressed=true]{background:var(--acc);color:#24131f}#qm [aria-pressed=true] small{color:#4a3340}
 @media(max-width:800px){#stage.on #ql{display:none}}
 .bt{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
@@ -77,11 +81,18 @@ ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
 #ma li{margin:2px 0}#ma{padding-left:18px;font-size:14px}
 @media(max-width:800px){#plan.mm aside{max-height:44vh}#plan{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}aside{border:0;border-top:1px solid var(--line);max-height:35vh;padding:10px 12px}#cat{display:flex;flex:none;overflow-x:auto;margin-inline:-12px;padding-inline:12px}#cat button{flex:0 0 104px}#sel{right:8px;left:8px;bottom:6px;padding:6px}#sel button{padding:0 9px}#sel:not(.big) .r:first-child,#sel:not(.big) #dist{display:none}#stage.on #zoom{display:none}#bt{display:block!important}h1{font-size:20px}nav{margin:0;width:100%}nav button{flex:1;padding:0 4px;font-size:14px;white-space:nowrap}#catn,#prn{display:none}#pr{flex:none;flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding-inline:12px}#pr button{flex:none}}
 #prep{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#17131c;color:#fff;padding:14px 20px;border-radius:12px;z-index:3;font-size:1.05rem}#prep[hidden]{display:none}
+#gv{position:absolute;left:12px;bottom:12px;z-index:1;box-shadow:0 2px 10px #0005}#ql:not([hidden])~#gv{bottom:66px}
+@media(max-width:800px){#stage.on #gv{display:none}}
+body.deit header{padding:3px 8px;flex-wrap:nowrap}body.deit h1{display:none}body.deit nav{width:100%;margin:0}body.deit nav button{flex:1;min-height:40px;padding:0 6px;font-size:15px;white-space:nowrap}body.deit #tp[aria-expanded=true]{border-color:#fff}
+body.deit #plan{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}body.deit aside{position:absolute;z-index:4;right:0;top:0;bottom:0;width:min(340px,60vw);max-height:none;border:0;border-left:1px solid var(--line);background:var(--bg);box-shadow:-6px 0 24px #0006;padding:12px}body.deit #plan:not(.ab):not(.mm) aside{display:none}
+body.deit #plan.mm{grid-template-columns:minmax(0,1fr) 300px}body.deit #plan.mm aside{position:static;width:auto;max-height:none;box-shadow:none}
+body.deit #stat{top:8px;right:180px}body.deit #sv{top:8px}body.deit #gv{bottom:12px!important}body.deit #ql{bottom:12px;right:322px}body.deit #qm{max-height:calc(100dvh - 124px);overflow:auto}
+body.deit #stage.on :is(#zoom,#ql,#gv){display:none}body.deit #sel{left:8px;right:auto;bottom:8px;max-width:calc(100% - 16px);padding:6px}body.deit #sel:not(.big) .r:first-child,body.deit #sel:not(.big) #dist{display:none}body.deit #bt{display:block!important}body.deit #toast{top:52px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
 </head>
 <body>
-<header><h1>Planta da virada</h1><nav aria-label="Telas"><button id="t2" aria-pressed="true">Planta</button><button id="t3" aria-pressed="false">Ver em 3D</button><button id="tm" aria-pressed="false">Medir a casa</button><button id="ts">Sugerir</button></nav></header>
+<header><h1>Planta da virada</h1><nav aria-label="Telas"><button id="t2" aria-pressed="true">Planta</button><button id="t3" aria-pressed="false">Ver em 3D</button><button id="tm" aria-pressed="false">Medir a casa</button><button id="ts">Sugerir</button><button id="tp" aria-expanded="false" aria-controls="lado" hidden>Opções</button></nav></header>
 <main style="min-height:0">
 <div id="plan">
  <div id="stage">
@@ -94,9 +105,11 @@ ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
   </div>
   <div id="prep" role="status" hidden>Preparando o 3D…</div>
   <div id="ql" hidden><div id="qm" role="group" aria-label="Qualidade da imagem" hidden><button data-a="nv:0"><b>Ultra leve</b><small>Cores lisas. Para aparelho que trava.</small></button><button data-a="nv:1"><b>Muito leve</b><small>Com texturas, sem sombras.</small></button><button data-a="nv:2"><b>Leve</b><small>Com sombras e luzes.</small></button><button data-a="nv:3" id="q1"><b>Completa</b><small>Reflexo, brilho e verniz. Mais pesada.</small></button></div><button id="qb" aria-expanded="false" aria-controls="qm"></button></div>
+  <button id="gv" hidden></button>
+  <button id="sv" hidden>Salvar proposta</button>
   <div id="zoom"><button id="zo" aria-label="Afastar">−</button><button id="zf">Tudo</button><button id="zi" aria-label="Aproximar">+</button><button id="zp" aria-pressed="false" hidden>Paredes</button><button id="zh" aria-label="Como mexer no 3D" title="Como mexer no 3D" hidden><b>?</b></button></div>
  </div>
- <aside>
+ <aside id="lado">
   <section id="amb" hidden>
    <h2>Ambiente</h2>
    <div class="row"><button data-a="noite:0">Dia</button><button data-a="noite:1">Noite da virada</button></div>
@@ -104,6 +117,12 @@ ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
    <h2>Ver de perto</h2>
    <div class="row"><button data-v="">Casa toda</button><button data-v="quintal">Quintal</button><button data-v="coberta">Área coberta</button><button data-v="sala">Sala</button><button data-v="quarto">Quarto</button><button data-v="cozinha">Cozinha</button><button data-v="edicula">Garagem</button></div>
    <p class="mut">O varal de luzes é só uma ideia de decoração.</p>
+  </section>
+  <section id="pps">
+   <h2>Propostas salvas</h2>
+   <ul id="pl"></ul>
+   <p class="mut" id="pv"></p>
+   <div class="row"><button id="sv2">Salvar proposta</button></div>
   </section>
   <h2 id="prn">Arrumações prontas</h2>
   <div class="row" id="pr"><button data-p="hoje">Como está hoje</button><button data-p="area">Cama na área coberta</button><button data-p="sala">Mesa na área, cama na sala</button></div>
@@ -116,7 +135,7 @@ ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
    <input id="sgn" maxlength="40" aria-label="Seu nome (opcional)" placeholder="Seu nome (opcional)" autocomplete="off">
    <textarea id="sgt" maxlength="500" aria-label="Sua ideia" placeholder="Exemplo: a mesa ficaria melhor na área coberta"></textarea>
    <div class="row"><a id="sgw" class="bt pri" href="#" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a><button id="sgc">Copiar mensagem</button></div>
-   <p class="mut">O WhatsApp abre com a mensagem pronta, e você escolhe para quem mandar. Esta página não guarda nem envia nada sozinha.</p>
+   <p class="mut">O WhatsApp abre com a mensagem pronta, e você escolhe para quem mandar. Nada é enviado sozinho.</p>
    <details><summary>Trocar arranjo por código</summary>
    <div class="row"><button id="cp">Copiar código</button><button id="op">Abrir código</button></div>
    <textarea id="code" aria-label="Código do arranjo" placeholder="Cole aqui o código ou o link recebido"></textarea></details>
@@ -154,8 +173,14 @@ ol{margin:0;padding-left:22px;max-width:70ch}li{margin:4px 0}
 <dialog id="aj" aria-labelledby="ajt"><h2 id="ajt">Como mexer no 3D</h2>
  <div class="tg"><button data-j="1">Com os dedos</button><button data-j="0">Com o mouse</button></div>
  <ul><li><span><span class="so-d"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M12 38c12 10 40 10 52 0M17 45l-6-7 8-2M59 45l6-7-8-2"/><g class="a1"><circle class="dd" cx="38" cy="24" r="7"/></g></svg></span><span class="so-m"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M12 38c12 10 40 10 52 0M17 45l-6-7 8-2M59 45l6-7-8-2"/><g class="a1"><rect class="mo" x="29" y="5" width="18" height="28" rx="9"/><path class="on" d="M30 16v-2a8 8 0 0 1 7-8v10z"/></g></svg></span></span><span><b>Girar a vista</b><span class="so-d">Arraste <strong>um dedo</strong> no chão ou fora da casa.</span><span class="so-m">Segure o <strong>botão esquerdo</strong> no chão ou fora da casa e arraste.</span></span></li><li><span><span class="so-d"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M10 27h56M15 22l-5 5 5 5M61 22l5 5-5 5M38 7v40M33 12l5-5 5 5M33 42l5 5 5-5"/><g class="a2"><circle class="dd" cx="30" cy="27" r="7"/><circle class="dd" cx="46" cy="27" r="7"/></g></svg></span><span class="so-m"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M10 27h56M15 22l-5 5 5 5M61 22l5 5-5 5M38 7v40M33 12l5-5 5 5M33 42l5 5 5-5"/><g class="a2"><rect class="mo" x="29" y="13" width="18" height="28" rx="9"/><path class="on" d="M46 24v-2a8 8 0 0 0-7-8v10z"/></g></svg></span></span><span><b>Andar para os lados</b><span class="so-d">Arraste <strong>dois dedos juntos</strong>.</span><span class="so-m">Segure o <strong>botão direito</strong> e arraste.</span></span></li><li><span><span class="so-d"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M20 40L9 47M9 40v7h7M56 14l11-7M67 14V7h-7"/><g class="a3"><circle class="dd" cx="28" cy="34" r="7"/></g><g class="a4"><circle class="dd" cx="48" cy="20" r="7"/></g></svg></span><span class="so-m"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M60 22V8M55 13l5-5 5 5M60 32v14M55 41l5 5 5-5"/><rect class="mo" x="25" y="13" width="18" height="28" rx="9"/><rect class="on" x="31.5" y="17" width="5" height="9" rx="2.5"/></svg></span></span><span><b>Chegar perto ou longe</b><span class="so-d"><strong>Abra ou feche dois dedos</strong>, ou toque em + e −.</span><span class="so-m">Gire a <strong>rodinha</strong>, ou clique em + e −.</span></span></li><li><span><span class="so-d"><svg viewBox="0 0 76 54" aria-hidden="true"><g class="a2"><path class="mv" d="M27 10h7v14h17v6h-3v12h-4V30H31v12h-4z"/><circle class="dd" cx="48" cy="20" r="7"/></g><path class="ln" d="M10 46h56"/></svg></span><span class="so-m"><svg viewBox="0 0 76 54" aria-hidden="true"><g class="a2"><path class="mv" d="M27 10h7v14h17v6h-3v12h-4V30H31v12h-4z"/><path class="mo" d="M44 16l14 6-6 2-2 6z"/></g><path class="ln" d="M10 46h56"/></svg></span></span><span><b>Mudar um móvel de lugar</b><span class="so-d">Ponha o dedo <strong>em cima do móvel</strong> e arraste.</span><span class="so-m">Clique <strong>em cima do móvel</strong> e arraste.</span></span></li><li><span><span class="so-d"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M20 20a19 19 0 0 1 36 0M58 11l-2 9-9-2"/><path class="mv" d="M29 20h6v11h13v5h-3v10h-3V36H32v10h-3z"/></svg></span><span class="so-m"><svg viewBox="0 0 76 54" aria-hidden="true"><path class="ln" d="M20 20a19 19 0 0 1 36 0M58 11l-2 9-9-2"/><path class="mv" d="M29 20h6v11h13v5h-3v10h-3V36H32v10h-3z"/></svg></span></span><span><b>Girar ou encostar um móvel</b><span class="so-d"><strong>Toque no móvel</strong> e use ↺, ↻ ou Encostar.</span><span class="so-m"><strong>Clique no móvel</strong> e use ↺, ↻ ou Encostar.</span></span></li></ul>
- <p class="mut">Os botões de <strong>Ver de perto</strong> levam a cada cômodo. <strong>Tudo</strong> mostra a casa inteira de novo. <strong>Paredes</strong> levanta as paredes. Se travar, escolha uma opção mais leve em <strong>Imagem</strong>. O botão <strong>?</strong> abre esta ajuda.</p>
+ <p class="mut">Os botões de <strong>Ver de perto</strong> levam a cada cômodo. <strong>Tudo</strong> mostra a casa inteira de novo. <strong>Paredes</strong> levanta as paredes. Se travar, escolha uma opção mais leve em <strong>Imagem</strong>. <span class="so-d"><strong>Virar a tela</strong> mostra a casa maior.</span> O botão <strong>?</strong> abre esta ajuda.</p>
  <button id="ajk" class="pri">Entendi</button></dialog>
+<dialog id="pd" aria-labelledby="pdt"><form method="dialog"><h2 id="pdt"></h2><p class="mut" id="pdm"></p>
+ <label>Nome da proposta<input id="pdn" maxlength="40" autocomplete="off" placeholder="Exemplo: Mesa perto da rede"></label>
+ <label>Descrição (opcional)<textarea id="pdd" maxlength="300" placeholder="O que mudou e por quê"></textarea></label>
+ <p class="mut" id="pde" role="alert" hidden>Escreva um nome para salvar.</p>
+ <div class="row"><button type="submit" id="pds" class="pri">Salvar</button><button type="button" id="pdo" hidden>Salvar como nova</button></div>
+ <div class="row"><button type="button" id="pdc">Continuar mexendo</button><button type="button" id="pdx" hidden>Não salvar</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -238,7 +263,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s){checks=s.checks||{};leve
  if(s.house&&s.house.v===4){house=s.house;items=s.items||items}
  else if(s.house&&s.house.v===3){const A=s.house.rooms;house=copy(HOUSE);house.esp=s.house.esp||15;house.rooms=house.rooms.filter(n=>A.some(o=>o.id===n.id));A.forEach(o=>{const n=house.rooms.find(r=>r.id===o.id),k=I3.indexOf(o.id);if(!n){house.rooms.push(o);return}n.md=o.md||{};if(n.inc!=null){if(n.md.N===n.md.S)delete n.md.N;if(n.md.L===n.md.O)delete n.md.O}n.n=o.n;n.z=o.z;if(o.g)n.g=o.g;if(o.h!==(o.id==='edicula'?240:260))n.h=o.h;if(o.doors.length!==P3[k])n.doors=o.doors;else o.doors.forEach((q,p)=>{if(q.f)n.doors[p]=q})});solve(house);items=traz(s.items,A)}
  else if(s.house&&s.house.v===2){s.house.rooms.forEach(o=>{const n=house.rooms.find(r=>r.id===o.id),t=D3.find(r=>r.id===o.id);if(!n){house.rooms.push(o);return}n.md={};if(o.w!==t.w)n.md.N=o.w;if(o.d!==t.d)n.md.O=o.d;n.z=o.z;n.h=o.h;n.n=o.n==='Canteiro da frente'?n.n:o.n});solve(house);items=traz(s.items,s.house.rooms)}if(!s.gar)garagem()}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({house,items,checks,levels,gar:1}))}catch(e){}};
+const PUBL=location.hostname.endsWith('github.io');
+const save=()=>{if(!PUBL)try{localStorage.setItem(KEY,JSON.stringify({house,items,checks,levels,gar:1}))}catch(e){}};
 const push=()=>{undo.push(JSON.stringify(items));if(undo.length>80)undo.shift();redo=[]};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
 
@@ -257,7 +283,7 @@ const shape=(i,bad)=>{const k=K[i.k],w=i.w,d=i.d,f=k[5],st=`stroke="${bad?'#e538
  if(k[6]==='sofa')return b(-w/2,-d/2,w,d,12)+`<path d="M${-w/2+14} ${-d*.2}H${w/2-14}M${-w/6} ${-d*.2}V${d/2}M${w/6} ${-d*.2}V${d/2}" stroke="#24131f" stroke-width="2" opacity=".5"/>`;
  return b(-w/2,-d/2,w,d,k[6]==='mesa'?8:3)};
 const bounds=()=>{const R=house.rooms;const x=Math.min(...R.map(r=>r.x)),y=Math.min(...R.map(r=>r.y));return{x,y,w:Math.max(...R.map(r=>r.x+r.w))-x,h:Math.max(...R.map(r=>r.y+r.d))-y}};
-const fit=()=>{const R=mode==='m'&&house.rooms.find(r=>r.id===mr),b=R?{x:R.x-20,y:R.y-20,w:R.w+40,h:R.d+40}:bounds(),W=$('stage').clientWidth||800,H=$('stage').clientHeight||600,px=26,top=($('stat').offsetHeight||34)+26,bot=62,s=Math.max(b.w/(W-2*px),b.h/Math.max(80,H-top-bot));vb={s,x:b.x-(W*s-b.w)/2,y:b.y-top*s-((H-top-bot)*s-b.h)/2}};
+const fit=()=>{const R=mode==='m'&&house.rooms.find(r=>r.id===mr),b=R?{x:R.x-20,y:R.y-20,w:R.w+40,h:R.d+40}:bounds(),W=$('stage').clientWidth||800,H=$('stage').clientHeight||600,px=26,de=document.body.classList.contains('deit')&&!R,top=de?12:($('stat').offsetHeight||34)+26,bot=de?12:62,s=Math.max(b.w/(W-2*px),b.h/Math.max(80,H-top-bot));vb={s,x:b.x-(W*s-b.w)/2,y:b.y-top*s-((H-top-bot)*s-b.h)/2}};
 const door=(r,o)=>o.s==='N'||o.s==='S'?[r.x+o.o,o.s==='N'?r.y:r.y+r.d,r.x+o.o+o.w,o.s==='N'?r.y:r.y+r.d]:[o.s==='O'?wx(r,r.y+o.o):r.x+r.w,r.y+o.o,o.s==='O'?wx(r,r.y+o.o+o.w):r.x+r.w,r.y+o.o+o.w];
 const CH=[];
 function cotas(){CH.length=0;const u=vb.s;let o='';house.rooms.forEach(r=>{const on=r.id===mr,W=r.w/u,D=r.d/u,L=lados(r),q=r.md||{},feito=L.filter(k=>q[k]).length,ve=mr?on:W>=118&&D>=112,ny=ve?r.y+(D<160?50:58)*u:r.y+r.d/2,mx=(wx(r,ny)+r.x+r.w)/2;
@@ -286,7 +312,7 @@ function draw(){
  const i=items[sel];$('sel').hidden=!i||mode==='m';$('stage').classList.toggle('on',!$('sel').hidden);
  if(i){for(const[e,v]of[['sn',i.n],['sw',i.w],['sd',i.d]])if(document.activeElement!==$(e))$(e).value=v;
   const r=roomAt(i.x,i.y);if(r){const c=corners(i),X=c.map(p=>p[0]),Y=c.map(p=>p[1]);$('dist').textContent=`Até as paredes: ${m(Math.max(0,Math.min(...c.map(p=>p[0]-wx(r,p[1])))))} esq., ${m(Math.max(0,r.x+r.w-Math.max(...X)))} dir., ${m(Math.max(0,Math.min(...Y)-r.y))} cima, ${m(Math.max(0,r.y+r.d-Math.max(...Y)))} baixo (m)`}else $('dist').textContent=''}
- $('un').disabled=!undo.length;$('re').disabled=!redo.length;
+ marcaS();$('un').disabled=!undo.length;$('re').disabled=!redo.length;
 }
 const commit=()=>{save();draw();if(mode==='3')build()};
 const pt=e=>{const b=$('svg').getBoundingClientRect();return[vb.x+(e.clientX-b.left)*vb.s,vb.y+(e.clientY-b.top)*vb.s]};
@@ -327,8 +353,19 @@ $('cat').onclick=e=>{const b=e.target.closest('button');if(!b)return;push();cons
  items.push(n);sel=items.length-1;commit();toast(K[n.k][0]+' no quintal. Arraste para o lugar.')};
 
 const PUB='https://alefrayaneng-art.github.io/planta-da-virada-rycuswc/';
-const lk=()=>PUB+'#v='+items.map(i=>{const k=K[i.k],n=i.n===k[0]?'':encodeURIComponent(i.n).replace(/[.!'()*~_]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()),s=i.w===k[1]&&i.d===k[2];return[i.k,Math.round(i.x),Math.round(i.y),i.r,...(s&&!n?[]:[i.w,i.d]),...(n?[n]:[])].join('.')}).join(',');
+const lk=(L=items)=>PUB+'#v='+L.map(i=>{const k=K[i.k],n=i.n===k[0]?'':encodeURIComponent(i.n).replace(/[.!'()*~_]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()),s=i.w===k[1]&&i.d===k[2];return[i.k,Math.round(i.x),Math.round(i.y),i.r,...(s&&!n?[]:[i.w,i.d]),...(n?[n]:[])].join('.')}).join(',');
 const deLk=s=>{const q=s.match(/#v=([^\s]+)/);return q&&arr(q[1].split(',').map(p=>{const f=p.split('.'),k=Object.prototype.hasOwnProperty.call(K,f[0])&&K[f[0]];if(!k||f.length<4)throw 0;return[f[0],+f[1],+f[2],+f[3],f[4]?+f[4]:k[1],f[5]?+f[5]:k[2],f[6]?decodeURIComponent(f[6]):0]}),'2')};
+const PK='planta-virada-propostas';let props=[],atual=null,base=null,depois=null,armado=false;
+try{const p=JSON.parse(localStorage.getItem(PK));if(Array.isArray(p))props=p.filter(q=>q&&q.id&&Array.isArray(q.i)&&q.i.every(i=>i&&Object.prototype.hasOwnProperty.call(K,i.k)))}catch(e){}
+const gravaP=()=>{try{localStorage.setItem(PK,JSON.stringify(props));return true}catch(e){return false}};
+const limpo=()=>{base=JSON.stringify(items);marcaS()},sujo=()=>PUBL&&base!==null&&JSON.stringify(items)!==base;
+const marcaS=()=>{const s=sujo();$('sv').hidden=!s||mode==='m';if(s&&!armado){armado=true;try{history.pushState({virada:1},'')}catch(e){armado=false}}};
+const lista=()=>{$('pl').innerHTML=props.map(p=>`<li class="${p.id===atual?'at':''}"><button class="ab" data-o="${p.id}"><b>${esc(p.n)}</b>${p.d?`<small>${esc(p.d)}</small>`:''}</button><div class="row"><button data-e="${p.id}" aria-label="Enviar ${esc(p.n)} no WhatsApp">Enviar</button><button data-x="${p.id}" aria-label="Excluir ${esc(p.n)}">Excluir</button></div></li>`).join('');$('pv').textContent=props.length?'Ficam só neste aparelho. Toque em Enviar para o grupo ver.':'Nenhuma ainda. Mude os móveis e salve com um nome.'};
+const pede=(q,f)=>{if($('pd').open)return;depois=f||null;const a=props.find(p=>p.id===atual);$('pdt').textContent=q?'Salvar antes de '+q+'?':'Salvar proposta';$('pdm').textContent=q?'Você mudou os móveis e ainda não salvou. Se não salvar, essas mudanças se perdem.':'Ela fica na lista, neste aparelho.';$('pdn').value=a?a.n:'';$('pdd').value=a?a.d:'';$('pde').hidden=true;$('pds').textContent=a?'Atualizar proposta':'Salvar';$('pdo').hidden=!a;$('pdx').hidden=!q;$('pdx').textContent=q==='sair'?'Sair sem salvar':'Não salvar';$('pd').showModal();(q?$('pdt'):$('pdn')).focus()};
+const segue=()=>{const f=depois;depois=null;$('pd').close();if(f)f()};
+const salvaP=nova=>{const n=$('pdn').value.trim(),d=$('pdd').value.trim();if(!n){$('pde').hidden=false;$('pdn').focus();return}const antes=copy(props),aa=atual,a=!nova&&props.find(p=>p.id===atual);if(a)Object.assign(a,{n,d,i:copy(items)});else{atual='p'+Date.now();props.unshift({id:atual,n,d,i:copy(items)})}
+ if(!gravaP()){props=antes;atual=aa;toast('Este aparelho não deixou salvar. Use Enviar no WhatsApp para não perder.');return}lista();limpo();toast(`Proposta "${n}" salva.`);segue()};
+const abreP=id=>{const p=props.find(q=>q.id===id);if(!p)return;push();items=copy(p.i);sel=-1;atual=id;commit();limpo();lista();toast(`Você está vendo "${p.n}".`)};
 const msg=()=>{const n=$('sgn').value.trim(),i=$('sgt').value.trim();return`Sugestão para a virada${n?' (de '+n+')':''}${i?': '+i:''}\n\nVeja como ficou: ${lk()}`};
 const enc=()=>'VIRADA2.'+btoa(unescape(encodeURIComponent(JSON.stringify(items.map(i=>[i.k,i.x,i.y,i.r,i.w,i.d,i.n===K[i.k][0]?0:i.n])))));
 const dec=s=>{const [,ve,c]=s.match(/VIRADA([12])\.([A-Za-z0-9+/=]+)/)||[];return arr(JSON.parse(decodeURIComponent(escape(atob(c)))),ve)};
@@ -338,8 +375,12 @@ $('cp').onclick=()=>{const c=enc();$('code').value=c;clip(c,$('code'),'Código c
 $('op').onclick=()=>{try{const v=$('code').value,n=deLk(v)||dec(v.replace(/\s+/g,''));push();items=n;sel=-1;commit();toast('Arranjo aberto. Desfazer volta ao seu.')}catch(e){toast('Código incompleto ou inválido. Cole o texto inteiro, começando em VIRADA.')}};
 $('sgw').addEventListener('click',()=>{$('sgw').href='https://wa.me/?text='+encodeURIComponent(msg())});
 $('sgc').onclick=async()=>{const v=msg();try{await navigator.clipboard.writeText(v);toast('Mensagem copiada. Cole no grupo.')}catch(e){$('sgt').value=v;$('sgt').select();toast('Selecionei a mensagem. Copie com o menu do aparelho.')}};
-const abreLk=()=>{if(!location.hash.startsWith('#v='))return;try{const n=deLk(location.hash);push();items=n;sel=-1;draw();if(mode==='3')build();toast('Você está vendo a sugestão de alguém. Desfazer volta ao seu arranjo.')}catch(e){toast('Este link de sugestão está incompleto. Abri o arranjo normal.')}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
-$('ts').onclick=()=>{if(mode==='m')go('2');$('sug').scrollIntoView({block:'start'});$('sgt').focus({preventScroll:true})};
+$('sv').onclick=$('sv2').onclick=()=>pede();$('pd').querySelector('form').onsubmit=e=>{e.preventDefault();salvaP()};$('pdo').onclick=()=>salvaP(true);$('pdn').oninput=()=>{$('pde').hidden=true};$('pdx').onclick=segue;$('pdc').onclick=()=>{depois=null;$('pd').close()};$('pd').addEventListener('close',()=>{if(sujo())marcaS()});
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{o,e:v,x}=b.dataset;if(o)sujo()?pede('abrir outra',()=>abreP(o)):abreP(o);else if(v){const p=props.find(q=>q.id===v);open('https://wa.me/?text='+encodeURIComponent(`Minha proposta para a virada: ${p.n}${p.d?'\n'+p.d:''}\n\nVeja como ficou: ${lk(p.i)}`),'_blank','noopener')}else if(x){if(!b.dataset.c){b.dataset.c=1;b.textContent='Excluir mesmo?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},4000);return}const n=props.find(q=>q.id===x).n;props=props.filter(q=>q.id!==x);if(atual===x)atual=null;gravaP();lista();toast(`Proposta "${n}" excluída.`)}};
+addEventListener('beforeunload',e=>{if(!sujo())return;e.preventDefault();e.returnValue='';setTimeout(()=>{if(sujo())pede('sair',()=>{base=JSON.stringify(items);toast('Pronto, pode fechar a página.')})},400)});
+addEventListener('popstate',()=>{if(!armado||location.hash.startsWith('#v='))return;armado=false;const sai=()=>{base=JSON.stringify(items);history.back();setTimeout(()=>toast('Pronto, pode fechar a página.'),500)};if(!sujo())return sai();if($('pd').open)$('pd').close();pede('sair',sai)});
+const abreLk=()=>{if(!location.hash.startsWith('#v='))return;if(sujo()){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);return pede('abrir outra',()=>{base=JSON.stringify(items);location.hash=h})}try{const n=deLk(location.hash);push();items=n;sel=-1;atual=null;limpo();lista();draw();if(mode==='3')build();toast('Você está vendo a sugestão de alguém. Desfazer volta ao seu arranjo.')}catch(e){toast('Este link de sugestão está incompleto. Abri o arranjo normal.')}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+$('ts').onclick=()=>{if(mode==='m')go('2');if(mqD.matches)painelD(true);$('sug').scrollIntoView({block:'start'});$('sgt').focus({preventScroll:true})};
 const AJ='planta-virada-ajuda',dedo=v=>{$('aj').classList.toggle('dedo',v);$('aj').querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.j==='1')===v))};
 const ajuda=()=>{if(!$('aj').open){dedo(matchMedia('(pointer:coarse)').matches);$('aj').showModal();$('ajk').focus()}};
 $('aj').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.j)dedo(b.dataset.j==='1');else if(b||e.target===$('aj'))$('aj').close()};
@@ -420,7 +461,7 @@ function roda(){if(!T||T.esq||mode!=='3'||T.raf)return;const passo=t=>{/* T.raf 
   if(A3.nv&&!A3.fixo&&(T.nq>50&&T.md>55||T.nq>8&&T.md>160)){T.nq=0;T.md=30;troca('nv',A3.nv-1,1);toast(`Mudei a imagem para ${NV[A3.nv]}, porque o 3D estava lento. Você pode trocar no botão Imagem.`)}
   if(viva()||T.sobra>0||t-(T.mexe||0)<250){T.sobra=Math.max(0,(T.sobra||0)-1);T.raf=requestAnimationFrame(passo)}else{T.raf=0;T.ant=0}};T.raf=requestAnimationFrame(passo)}
 const paint=()=>{if(!T||T.esq||mode!=='3')return;T.r.shadowMap.needsUpdate=true;T.sobra=2;if(!T.raf){pinta();roda()}};
-function cam0(){const b=bounds(),cx=(b.x+b.w/2)/100,cz=(b.y+b.h/2)/100,k=Math.max(b.w/Math.min(1.3,T.ca.aspect),b.h)/100*(T.ca.aspect<1?1.75:1.12);T.oc.target.set(cx,0,cz);T.ca.position.set(cx-k*.5,k*.8,cz+k*.72);T.novo=1;T.oc.update();paint()}
+function cam0(){const b=bounds(),cx=(b.x+b.w/2)/100,cz=(b.y+b.h/2)/100,k=Math.max(b.w/Math.min(1.3,T.ca.aspect),b.h)/100*(T.ca.aspect<1?1.75:document.body.classList.contains('deit')?1.3:1.12);T.oc.target.set(cx,0,cz);T.ca.position.set(cx-k*.5,k*.8,cz+k*.72);T.novo=1;T.oc.update();paint()}
 function perto(id){const r=house.rooms.find(q=>q.id===id);if(!r)return cam0();if(id==='edicula'){const c=items.find(i=>i.k==='uno'&&roomAt(i.x,i.y)===r),x=(c?c.x:r.x+r.w/2)/100,z=(c?c.y:r.y+r.d/2)/100,k=T.ca.aspect<1?1.75:1;T.oc.target.set(x,.6,z+.2);T.ca.position.set(x+2.7*k,.6+1.5*k,z+4.3*k);T.novo=1;T.oc.update();paint();return}const e=(wx(r,r.y+r.d/2)+r.x+r.w)/200,z=(r.y+r.d/2)/100,y=r.z/100,k=Math.max(r.w,r.d)/100*(T.ca.aspect<1?1.45:1);if(AR.includes(id)){T.oc.target.set(e+(id==='quintal'?.6:.2),y+.75,z-(id==='quintal'?1:0));T.ca.position.set(e-k*.18,y+1.75+k*.13,z+k*(id==='quintal'?.92:1.12))}else{T.oc.target.set(e,y+.35,z);T.ca.position.set(e-k*.42,y+k*1.05,z+k*(id==='cozinha'?-.6:.72))}T.novo=1;T.oc.update();paint()}
 const dolly=f=>{T.ca.position.sub(T.oc.target).multiplyScalar(f).add(T.oc.target);T.oc.update();paint()};
 
@@ -633,12 +674,17 @@ const cnt=()=>$('ck').textContent=`${FT.filter((_,p)=>checks[p]).length} de ${FT
 $('chk').onchange=e=>{checks[e.target.id.slice(1)]=e.target.checked;cnt();save()};
 
 $('zp').onclick=()=>{alto=!alto;$('zp').setAttribute('aria-pressed',alto);build()};
-function go(n){if(n==='3'&&!init3()){toast('O 3D não abriu neste aparelho. A planta continua funcionando.');return}const mudou=(mode==='m')!==(n==='m');mode=n;sel=-1;$('plan').hidden=false;$('med').hidden=true;$('plan').classList.toggle('mm',n==='m');if(n==='m')painel();if(mudou)vb=null;$('svg').style.display=n==='3'?'none':'';$('gl').hidden=n!=='3';$('zp').hidden=$('zh').hidden=$('ql').hidden=n!=='3';abreQ(false);if(n==='3')ajuda1();for(const[b,v]of[['t2','2'],['t3','3'],['tm','m']])$(b).setAttribute('aria-pressed',v===n);draw();$('amb').hidden=n!=='3';avisa();if(n==='3'){amb();size3();if(T.g){build();cam0()}else{setTimeout(()=>{if(mode==='3'){build();cam0()}},60)}}}
+function go(n){if(n==='3'&&!init3()){toast('O 3D não abriu neste aparelho. A planta continua funcionando.');return}const mudou=(mode==='m')!==(n==='m');mode=n;sel=-1;$('plan').hidden=false;$('med').hidden=true;$('plan').classList.toggle('mm',n==='m');if(n==='m')painel();if(mudou)vb=null;$('svg').style.display=n==='3'?'none':'';$('gl').hidden=n!=='3';$('zp').hidden=$('zh').hidden=$('ql').hidden=n!=='3';abreQ(false);if(n==='3')ajuda1();for(const[b,v]of[['t2','2'],['t3','3'],['tm','m']])$(b).setAttribute('aria-pressed',v===n);draw();deita();painelD(false);$('amb').hidden=n!=='3';avisa();if(n==='3'){amb();size3();if(T.g){build();cam0()}else{setTimeout(()=>{if(mode==='3'){build();cam0()}},60)}}}
 $('t2').onclick=()=>go('2');$('t3').onclick=()=>go('3');$('tm').onclick=()=>go('m');
 rooms();lev();ang();cnt();draw();vb=null;
+const mqD=matchMedia('(orientation:landscape) and (max-height:520px)'),painelD=v=>{$('plan').classList.toggle('ab',v);$('tp').setAttribute('aria-expanded',v)};
+const deita=()=>{const d=mqD.matches,mudou=document.body.classList.contains('deit')!==d,cheia=!!document.fullscreenElement,cel=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600;document.body.classList.toggle('deit',d);$('tp').hidden=!d||mode==='m';if(mudou)painelD(false);$('gv').hidden=!cel||mode==='m'||d&&!cheia&&!document.fullscreenEnabled;$('gv').textContent=!d?'Virar a tela':cheia?'Sair da tela cheia':'Tela cheia';if(mudou&&mode==='3'&&T&&T.g)setTimeout(()=>{size3();cam0()},120)};
+$('gv').onclick=async()=>{const d=mqD.matches;if(d&&document.fullscreenElement)return document.exitFullscreen();try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){if(!d){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});toast('Vire o celular de lado. Se a tela não girar, desligue o bloqueio de rotação do aparelho.')}}};
+mqD.addEventListener('change',deita);addEventListener('resize',deita);document.addEventListener('fullscreenchange',deita);$('tp').onclick=()=>painelD(!$('plan').classList.contains('ab'));$('stage').addEventListener('pointerdown',()=>painelD(false),true);deita();
 const ro=new ResizeObserver(()=>{if(!$('stage').clientWidth)return;if(mode==='3'){size3();paint()}else{vb=null;draw()}});ro.observe($('stage'));
 draw();
-/* versão aberta aos convidados: sem a tela de medir */if(location.hostname.endsWith('github.io'))$('tm').hidden=true;abreLk();addEventListener('hashchange',abreLk);
+/* versão aberta aos convidados: sem a tela de medir */if(PUBL){$('tm').hidden=true;/* o que a v09 salvou sozinha vira uma proposta; a página sempre abre no arranjo de hoje */try{if(localStorage.getItem(KEY)){if(JSON.stringify(items)!==JSON.stringify(START())){props.push({id:'p0',n:'Meu arranjo anterior',d:'',i:copy(items)});gravaP()}localStorage.removeItem(KEY)}}catch(e){}house=solve(copy(HOUSE));items=START();draw()}
+lista();limpo();abreLk();addEventListener('hashchange',abreLk);
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({mode,code:$('code').value}));
 const back=d=>{if(d&&d.code)$('code').value=d.code;if(d&&d.mode&&d.mode!=='2')go(d.mode)};if(hot&&hot.ready)hot.ready(back);else back(hot&&hot.data);
 }
